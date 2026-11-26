@@ -28,11 +28,11 @@ fi
 
 # Generate _RocqProject file and Makefile
 rm -f "$ROCQFILE"
-# Get the right "-Q" line.
+# Get the right "-Q" line for $PROJECT.
 grep -E "^-Q $PROJECT[ /]" _RocqProject >> "$ROCQFILE"
-# Get everything until the first empty line except for the "-Q" lines.
-sed -n '/./!q;p' _RocqProject | grep -E -v "^-Q " >> "$ROCQFILE"
-# Get the files.
+# Get all flags.
+grep -E "^-arg " _RocqProject >> "$ROCQFILE"
+# Get the files for $PROJECT.
 grep -E "^$PROJECT/" _RocqProject >> "$ROCQFILE"
 # Now we can generate the makefile.
 "${COQBIN}rocq" makefile -f "$ROCQFILE" -o "$MAKEFILE"
