@@ -92,9 +92,5 @@ Section quotient.
   Qed.
 
   Lemma quotient_equiv (x1 x2 : Ofe A quotient_ofe_mixin) : x1 ≡ x2 ⊣⊢ R x1 x2.
-  Proof.
-    rewrite /internal_eq. siProp.unseal.
-    (* FIXME: just becomes done when [nat_to_sidx_id] has been removed... *)
-    split=> n. by rewrite /siProp_holds /= nat_to_sidx_id.
-  Qed.
+  Proof. rewrite /internal_eq. by siProp.unseal. Qed.
 End quotient.

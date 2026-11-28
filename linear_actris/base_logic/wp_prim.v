@@ -315,7 +315,7 @@ Proof.
   rewrite wp_prim_unfold /=. iExists Σ. iSplit; first done.
   rewrite miniprot_equivI /=. iDestruct "Heq" as "[>-> HΨΦ]".
   iIntros (tid es h) "#Hinv". iSplit.
-  { iApply timeless. iModIntro. iClear (R Φ) "HR HΨΦ HΦ".
+  { iApply bi.timeless_except_0. iModIntro. iClear (R Φ) "HR HΨΦ HΦ".
     iLeft. rewrite inv'_unfold /ginv.
     iDestruct "Hinv" as (g Hwf) "Hinv".
     iDestruct ("Hinv" $! (Thread tid)) as "Hthr".
@@ -412,7 +412,7 @@ Proof.
   rewrite wp_prim_unfold /=. iExists Σ. iSplit; first done.
   rewrite miniprot_equivI /=. iDestruct "Heq" as "[>-> Heq]".
   iIntros (tid es h) "Hinv". iSplit.
-  { iApply timeless. iModIntro. iClear (R Φ) "HR Heq".
+  { iApply bi.timeless_except_0. iModIntro. iClear (R Φ) "HR Heq".
     rewrite inv'_unfold /ginv.
     iDestruct "Hinv" as (g Hwf) "#Hinv".
     iDestruct ("Hinv" $! (Thread tid)) as "Hthr".
@@ -521,7 +521,7 @@ Proof.
   { auto using reducible_or_blocked_own_fork_chan. }
   iIntros (e' h' es_new (l&->&Hhl&->&->)%prim_step_fork_heap_val_inv).
   iAssert (◇ ⌜Σ1 ∪ Σ2 ##ₘ {[Chan l := inr (dual p)]}⌝)%I as "Hdisj12".
-  { iApply timeless. iNext.
+  { iApply bi.timeless_except_0. iNext.
     rewrite inv'_unfold /ginv.
     iDestruct "Hinv" as (g Hwf) "#Hinv".
     iDestruct ("Hinv" $! (Thread tid)) as "Hthr".
@@ -722,7 +722,7 @@ Proof.
   rewrite wp_prim_unfold /=. iExists _. iSplit; first done.
   iIntros (tid es h) "#Hinv". iSplit.
   {
-    iApply timeless. iNext. iLeft.
+    iApply bi.timeless_except_0. iNext. iLeft.
     iDestruct "H" as (Σ1 Σ2 -> Hdisj) "[H HR]".
     rewrite aProp_at_own_ref.
     iDestruct "H" as %->.
@@ -793,7 +793,7 @@ Proof.
   rewrite wp_prim_unfold /=. iExists _. iSplit; first done.
   iIntros (tid es h) "#Hinv". iSplit.
   {
-    iApply timeless. iNext. iLeft.
+    iApply bi.timeless_except_0. iNext. iLeft.
     iDestruct "H" as (Σ1 Σ2 -> Hdisj) "[H HR]".
     rewrite aProp_at_own_ref.
     iDestruct "H" as %->.
@@ -910,7 +910,7 @@ Proof.
   rewrite wp_prim_unfold /=. iExists _. iSplit; first done.
   iIntros (tid es h) "#Hinv". iSplit.
   {
-    iApply timeless. iNext. iLeft.
+    iApply bi.timeless_except_0. iNext. iLeft.
     iDestruct "H" as (Σ1 Σ2 -> Hdisj) "[H HR]".
     rewrite aProp_at_own_ref.
     iDestruct "H" as %->.

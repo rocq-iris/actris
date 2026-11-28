@@ -49,9 +49,7 @@ Section ofe.
   Proof.
     (* FIXME: using the lemma quotient_equiv is broken. *)
     change (P ≡ Q ⊣⊢ linPred_internal_eq P Q).
-    rewrite /internal_eq. siProp.unseal.
-    (* FIXME: just becomes done when [nat_to_sidx_id] has been removed... *)
-    split=> n. by rewrite /siProp_holds /= nat_to_sidx_id.
+    rewrite /internal_eq. by siProp.unseal.
   Qed.
 
   (** OFE quotients do not give a COFE. We instead show that [linPredO] is a COFE
@@ -400,14 +398,15 @@ Section instances.
       linPred_forall linPred_exist linPred_sep
       linPred_persistently linPred_later.
   Proof.
-    split; rewrite !linPred_unseal.
-    - apply (ne_internal_eq (PROP:=siProp)). iIntros (P1 P2) "#HP".
+    eapply bi_later_mixin_sidx_finite_contractive,
+      linPred_bi_mixin; [..|apply _]; rewrite ?linPred_unseal.
+    - apply (contractive_internal_eq (PROP:=siProp)). iIntros (P1 P2) "#HP".
       rewrite !linPred_equivI.
       iIntros (x) "#Hx"; iSplit; iIntros "#H !>"; by iApply "HP".
     - iIntros (P Q H x) "#Hx HP !>". by iApply H.
     - iIntros (P x) "_ HP !> //".
     - iIntros (A Φ x) "_ HΦ !> //".
-    - iIntros (A Φ x) "_ H /=". by iApply bi.later_exist_false.
+    - iIntros (A Φ x) "_ H /=". by iApply bi.later_exist_except_0.
     - pose proof (populate ε : Inhabited M).
       iIntros (P Q x) "#Hx /= #(%x1 & %x2 & ? & ? & ?)".
       iDestruct (cmra_later_opI x x1 x2 with "[]")
@@ -417,7 +416,7 @@ Section instances.
     - iIntros (P Q x) "_ (%x1 & %x2 & ? & ? & ?) !> /=". auto.
     - iIntros (P x) "_ HP !> //".
     - iIntros (P x) "_ HP //".
-    - iIntros (P x) "_ HP /=". by iApply bi.later_false_em.
+    - iIntros (P x) "_ HP /=". by iApply bi.later_except_0_only_0.
   Qed.
 
   Canonical Structure linPredI : bi :=
@@ -628,6 +627,11 @@ Section bi_facts.
   Proof.
     by rewrite /bi_except_0 linPred_at_or linPred_at_later linPred_at_pure.
   Qed.
+  Lemma linPred_at_only_0 x P :
+    linPred_at (<only0> P) x ⊣⊢ <only0> linPred_at P x.
+  Proof.
+    by rewrite /bi_only_0 linPred_at_impl linPred_at_later linPred_at_pure.
+  Qed.
   Lemma linPred_at_plainly x P : linPred_at (■ P) x ⊣⊢ linPred_at P ε.
   Proof. by rewrite /plainly linPred_at_si_pure linPred_at_si_emp_valid. Qed.
 
@@ -656,7 +660,7 @@ Section bi_facts.
     Discrete (ε : M) → Timeless (@bi_emp _ linPred).
   Proof.
     rewrite /Timeless linPred_entails. iIntros (? x) "#Hx Hemp".
-    rewrite linPred_at_later linPred_at_except_0 linPred_at_emp. by iMod "Hemp".
+    by rewrite linPred_at_only_0 linPred_at_emp bi.timeless_only_0.
   Qed.
 
   Global Instance linPred_own_ne : NonExpansive linPred_own.
@@ -670,7 +674,7 @@ Section bi_facts.
     Discrete x → Timeless (linPred_own x).
   Proof.
     rewrite /Timeless linPred_entails. iIntros (? x') "#Hx' Hown".
-    rewrite linPred_at_later linPred_at_except_0 linPred_at_own. by iMod "Hown".
+    by rewrite linPred_at_only_0 linPred_at_own bi.timeless_only_0.
   Qed.
 
   Lemma linPred_own_unit : linPred_own ε ⊣⊢ emp.
