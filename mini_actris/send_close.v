@@ -1,5 +1,6 @@
 From iris.heap_lang.lib Require Import assert.
 From mini_actris Require Export sub.
+From iris.algebra Require Import stepindex_finite.
 
 Definition new : val := new1.
 Definition recv : val := recv1.

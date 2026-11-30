@@ -409,7 +409,7 @@ Section instances.
     - iIntros (A Φ x) "_ H /=". by iApply bi.later_exist_except_0.
     - pose proof (populate ε : Inhabited M).
       iIntros (P Q x) "#Hx /= #(%x1 & %x2 & ? & ? & ?)".
-      iDestruct (cmra_later_opI x x1 x2 with "[]")
+      iDestruct (cmra_later_extendI_total x x1 x2 with "[]")
         as (z1 z2) "(Hx' & Hz1 & Hz2)"; first auto.
       iExists z1, z2; iSplit; [done|].
       iSplit; iNext; [by iRewrite "Hz1"|by iRewrite "Hz2"].
