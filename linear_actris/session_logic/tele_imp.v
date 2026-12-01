@@ -107,8 +107,8 @@ Module TImp.
       (msg_exist (λ x, .. (msg_exist (λ y, m)) ..)%msg) : msg_scope.
     Notation "'∃..' x .. y , m" :=
       (msg_texist (λ x, .. (msg_texist (λ y, m)) .. )%msg)
-      (at level 200, x binder, y binder, right associativity,
-       format "∃..  x  ..  y ,  m") : msg_scope.
+        (at level 10, x binder, y binder, m at level 200,
+         format "∃..  x  ..  y ,  m") : msg_scope.
 
     Notation "< a > m" := (msg_prot a m)
       (at level 200, a at level 10, m at level 200,
