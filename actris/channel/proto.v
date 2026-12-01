@@ -105,7 +105,7 @@ Program Definition iMsg_base_def {Σ V}
     (v : V) (P : iProp Σ) (p : iProto Σ V) : iMsg Σ V :=
   IMsg (λ v', λne p', ⌜ v = v' ⌝ ∗ Next p ≡ p' ∗ P)%I.
 Next Obligation. solve_proper. Qed.
-Definition iMsg_base_aux : seal (@iMsg_base_def). by eexists. Qed.
+Definition iMsg_base_aux : seal (@iMsg_base_def). Proof. by eexists. Qed.
 Definition iMsg_base := iMsg_base_aux.(unseal).
 Definition iMsg_base_eq : @iMsg_base = @iMsg_base_def := iMsg_base_aux.(seal_eq).
 Arguments iMsg_base {_ _} _%_V _%_I _%_proto.
@@ -114,7 +114,7 @@ Global Instance: Params (@iMsg_base) 3 := {}.
 Program Definition iMsg_exist_def {Σ V A} (m : A → iMsg Σ V) : iMsg Σ V :=
   IMsg (λ v', λne p', ∃ x, iMsg_car (m x) v' p')%I.
 Next Obligation. solve_proper. Qed.
-Definition iMsg_exist_aux : seal (@iMsg_exist_def). by eexists. Qed.
+Definition iMsg_exist_aux : seal (@iMsg_exist_def). Proof. by eexists. Qed.
 Definition iMsg_exist := iMsg_exist_aux.(unseal).
 Definition iMsg_exist_eq : @iMsg_exist = @iMsg_exist_def := iMsg_exist_aux.(seal_eq).
 Arguments iMsg_exist {_ _ _} _%_msg.
@@ -125,16 +125,17 @@ Definition iMsg_texist {Σ V} {TT : tele} (m : TT → iMsg Σ V) : iMsg Σ V :=
 Arguments iMsg_texist {_ _ !_} _%_msg /.
 
 Notation "'MSG' v {{ P } } ; p" := (iMsg_base v P p)
-  (at level 200, v at level 20, right associativity,
+  (at level 10, v at level 20, p at level 200,
    format "MSG  v  {{  P  } } ;  p") : msg_scope.
 Notation "'MSG' v ; p" := (iMsg_base v True p)
-  (at level 200, v at level 20, right associativity,
+  (at level 10, v at level 20, p at level 200,
    format "MSG  v ;  p") : msg_scope.
+
 Notation "∃ x .. y , m" :=
   (iMsg_exist (λ x, .. (iMsg_exist (λ y, m)) ..)%msg) : msg_scope.
 Notation "'∃..' x .. y , m" :=
   (iMsg_texist (λ x, .. (iMsg_texist (λ y, m)) .. )%msg)
-  (at level 200, x binder, y binder, right associativity,
+  (at level 10, x binder, y binder, m at level 200,
    format "∃..  x  ..  y ,  m") : msg_scope.
 
 Lemma iMsg_texist_exist {Σ V} {TT : tele} w lp (m : TT → iMsg Σ V) :
@@ -146,14 +147,14 @@ Qed.
 
 (** * Operators *)
 Definition iProto_end_def {Σ V} : iProto Σ V := proto_end.
-Definition iProto_end_aux : seal (@iProto_end_def). by eexists. Qed.
+Definition iProto_end_aux : seal (@iProto_end_def). Proof. by eexists. Qed.
 Definition iProto_end := iProto_end_aux.(unseal).
 Definition iProto_end_eq : @iProto_end = @iProto_end_def := iProto_end_aux.(seal_eq).
 Arguments iProto_end {_ _}.
 
 Definition iProto_message_def {Σ V} (a : action) (m : iMsg Σ V) : iProto Σ V :=
   proto_message a (iMsg_car m).
-Definition iProto_message_aux : seal (@iProto_message_def). by eexists. Qed.
+Definition iProto_message_aux : seal (@iProto_message_def). Proof. by eexists. Qed.
 Definition iProto_message := iProto_message_aux.(unseal).
 Definition iProto_message_eq :
   @iProto_message = @iProto_message_def := iProto_message_aux.(seal_eq).
@@ -163,29 +164,29 @@ Global Instance: Params (@iProto_message) 3 := {}.
 Notation "'END'" := iProto_end : proto_scope.
 
 Notation "< a > m" := (iProto_message a m)
-  (at level 200, a at level 10, m at level 200,
+  (at level 10, a at level 10, m at level 200,
    format "< a >  m") : proto_scope.
 Notation "< a @ x1 .. xn > m" := (iProto_message a (∃ x1, .. (∃ xn, m) ..))
-  (at level 200, a at level 10, x1 closed binder, xn closed binder, m at level 200,
+  (at level 10, a at level 10, x1 closed binder, xn closed binder, m at level 200,
    format "< a  @  x1  ..  xn >  m") : proto_scope.
 Notation "< a @.. x1 .. xn > m" := (iProto_message a (∃.. x1, .. (∃.. xn, m) ..))
-  (at level 200, a at level 10, x1 closed binder, xn closed binder, m at level 200,
+  (at level 10, a at level 10, x1 closed binder, xn closed binder, m at level 200,
    format "< a  @..  x1  ..  xn >  m") : proto_scope.
 
-Notation "<!> m" := (<Send> m) (at level 200, m at level 200) : proto_scope.
+Notation "<!> m" := (<Send> m) (at level 10, m at level 200) : proto_scope.
 Notation "<! x1 .. xn > m" := (<!> ∃ x1, .. (∃ xn, m) ..)
-  (at level 200, x1 closed binder, xn closed binder, m at level 200,
+  (at level 10, x1 closed binder, xn closed binder, m at level 200,
    format "<!  x1  ..  xn >  m") : proto_scope.
 Notation "<!.. x1 .. xn > m" := (<!> ∃.. x1, .. (∃.. xn, m) ..)
-  (at level 200, x1 closed binder, xn closed binder, m at level 200,
+  (at level 10, x1 closed binder, xn closed binder, m at level 200,
    format "<!..  x1  ..  xn >  m") : proto_scope.
 
-Notation "<?> m" := (<Recv> m) (at level 200, m at level 200) : proto_scope.
+Notation "<?> m" := (<Recv> m) (at level 10, m at level 200) : proto_scope.
 Notation "<? x1 .. xn > m" := (<?> ∃ x1, .. (∃ xn, m) ..)
-  (at level 200, x1 closed binder, xn closed binder, m at level 200,
+  (at level 10, x1 closed binder, xn closed binder, m at level 200,
    format "<?  x1  ..  xn >  m") : proto_scope.
 Notation "<?.. x1 .. xn > m" := (<?> ∃.. x1, .. (∃.. xn, m) ..)
-  (at level 200, x1 closed binder, xn closed binder, m at level 200,
+  (at level 10, x1 closed binder, xn closed binder, m at level 200,
    format "<?..  x1  ..  xn >  m") : proto_scope.
 
 Class MsgTele {Σ V} {TT : tele} (m : iMsg Σ V)

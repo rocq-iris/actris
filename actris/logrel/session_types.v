@@ -46,7 +46,7 @@ Notation "∃ X .. Y , M" :=
   (lty_msg_exist (λ X, .. (lty_msg_exist (λ Y, M)) ..)%lmsg) : lmsg_scope.
 Notation "'∃..' X .. Y , M" :=
   (lty_msg_texist (λ X, .. (lty_msg_texist (λ Y, M)) .. )%lmsg)
-  (at level 200, X binder, Y binder, right associativity,
+  (at level 10, X binder, Y binder, M at level 200,
    format "∃..  X  ..  Y ,  M") : lmsg_scope.
 
 Notation "'END'" := lty_end : lty_scope.
